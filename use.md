@@ -39,10 +39,11 @@ modes, example markup, what to select in CSS. Every tag there is:
 node -p 'require("@empty-tortilla/core/docs.json").components.map((c) => c.tag).join("\n")'
 ```
 
-Without the package installed, save
-`https://cdn.jsdelivr.net/npm/@empty-tortilla/core/dist/docs.json` to a file and filter it the
-same way. For a person: `https://empty-tortilla.com/components/?c=empty-tortilla-select` shows
-the same tables beside live stories.
+Read it from the project's install, never from the web: it is the version the project runs.
+Both commands read that one file and reach nothing else. Not installed yet:
+[integrate.md](./integrate.md) first. For a person,
+`https://empty-tortilla.com/components/?c=empty-tortilla-select` shows the same tables beside
+live stories.
 
 ## Install and register
 
@@ -198,7 +199,8 @@ and link `prehydrate.css`. The React wrappers carry `'use client'`. Setups for
 ## Icons
 
 `<empty-tortilla-icon icon="lucide:star">` draws from sets the app registers, with
-[Iconify](https://iconify.design/) names. Nothing is fetched unless you turn that on.
+[Iconify](https://iconify.design/) names. A set is a package of its own: install one when the
+person agrees. Nothing is fetched unless the person asks for that to be turned on.
 
 ```ts
 import { registerIcons } from '@empty-tortilla/core/icons';

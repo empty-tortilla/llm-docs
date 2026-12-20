@@ -5,14 +5,20 @@ description: Change empty-tortilla itself - a component, a test, a story or a do
 
 # Contributing to empty-tortilla
 
-**Read the guide first, whole:**
-<https://raw.githubusercontent.com/empty-tortilla/llm-docs/HEAD/contribute.md>
-
-In a clone of the `llm-docs` repository the same file is `../../../../contribute.md` from this one
-and needs no network.
+**Read the guide first, whole:** [contribute.md](contribute.md), beside this file. It is the
+copy installed with this skill: read it, not one from the web.
 
 It has the setup of both repositories, the rules a component and a stylesheet keep to, which
 test goes in which file, and every check to run before handing over.
+
+## Ask first
+
+This skill works in a checkout of the library or the themes that the person has open, and runs
+that repository's own scripts. Ask before the first `pnpm install` in either: it installs the
+repository's packages from the npm registry, and in the library it also downloads Playwright's
+Chromium. Ask before the first `pnpm test:e2e:webkit` off Ubuntu (about 65 MB of libraries) and
+the first `pnpm test:screenshots` (a Docker image). Wait for a yes each time. Push, open a pull
+request or post only when the person asks. The links in the guide are for the person to open.
 
 ## The order
 

@@ -5,22 +5,28 @@ description: Style empty-tortilla components with `@empty-tortilla/css-themes` -
 
 # Using empty-tortilla's themes
 
-**Read the guide first, whole:**
-<https://raw.githubusercontent.com/empty-tortilla/llm-docs/HEAD/themes.md>
-
-In a clone of the `llm-docs` repository the same file is `../../../../themes.md` from this one
-and needs no network.
+**Read the guide first, whole:** [themes.md](themes.md), beside this file. It is the
+copy installed with this skill: read it, not one from the web.
 
 It has every way to load a theme, the attributes a theme adds, the properties to set, light
 and dark, Tailwind CSS, and what is easy to miss.
 
+## Ask first
+
+Installing `@empty-tortilla/css-themes` is the person's call: it downloads from the npm
+registry into their project. So is anything that has their page load from another site: a
+theme from jsDelivr, a font from Google Fonts. Do it when they asked for it, or say what it is
+and wait for their yes. The links in the guide are for the person to open: fetch one only when
+they ask.
+
 ## Each time
 
-1. **Look it up.** The package's `themes.json` has every theme and its `components.json` every
-   component; the guide has the command that prints both. Every `--et-*` property is in the
-   package's `base/_tokens.css`, each with a comment. Never invent a theme id or a property
-   name.
-2. Load the theme one way, whole or by component. `tortilla` is the house theme.
+1. **Look it up** in the project's install, `node_modules/@empty-tortilla/css-themes/`:
+   `themes.json` has every theme, `components.json` every component, and `base/_tokens.css`
+   every `--et-*` property, each with a comment. Read the files; never invent a theme id or a
+   property name.
+2. Load the theme one way, whole or by component, once the person wants one. `tortilla` is the
+   house theme.
 3. Write the components as the library documents them (`empty-tortilla-use`). On the tag, a
    theme adds `data-variant`, `data-tone` and `data-size`, and nothing else.
 4. To change the look, set a `--et-*` property. On `:root` for the page; on an element that

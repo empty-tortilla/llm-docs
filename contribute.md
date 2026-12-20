@@ -10,6 +10,14 @@ Two repositories. Most of this is about the first.
 A fix needs no permission. A new component, or a change to a public prop, event, part or
 behaviour, is a request first: [request.md](./request.md).
 
+Ask the person before the first `pnpm install` in either repository: it installs the
+repository's packages from the npm registry. Three things also download to the machine,
+outside the repository: the library's first `pnpm install` (Playwright's Chromium),
+`pnpm test:e2e:webkit` on a Linux other than Ubuntu (four Ubuntu libraries, about 65 MB, under
+`~/.cache/empty-tortilla/`) and `pnpm test:screenshots` (Playwright's Docker image). Ask before
+the first run of each, and wait for a yes. Push, open a pull request or post only when the
+person asks.
+
 ## The library
 
 ### Set up
@@ -61,8 +69,7 @@ scripts/                                          the generator, the audits, the
 8. A mechanism `src/utils` owns (focus trap, roving focus, dismissal, floating position, ids,
    typeahead, live regions, form participation) is used from there, never written again.
 9. A control that holds a value is `formAssociated` and goes through `formControl(…)`: read
-   [form-controls.md](https://github.com/empty-tortilla/empty-tortilla/blob/HEAD/docs/form-controls.md)
-   before touching one.
+   `docs/form-controls.md` before touching one.
 10. A live region's urgency is a prop (`live`). Motion honours `disableAnimations` and
     `prefers-reduced-motion`.
 11. Anything done with a pointer (drag, resize, swipe) has a keyboard way, with a test written
@@ -141,8 +148,7 @@ Things that cost people an afternoon:
   `waitFor` callback changes the DOM (it hangs the run).
 - **The commit hook is slow on purpose**: lint-staged, the audits, the core build, the size
   budgets, both type-checks and the plays of the changed stories. Never pass `--no-verify`.
-- [Troubleshooting](https://github.com/empty-tortilla/empty-tortilla/blob/HEAD/docs/troubleshooting.md):
-  a missing Playwright browser, WebKit on Linux.
+- `docs/troubleshooting.md`: a missing Playwright browser, WebKit on Linux.
 
 ### Handing it over
 
@@ -163,13 +169,13 @@ Things that cost people an afternoon:
 - `docs/architecture.md` changes with any convention you change.
 - The pull request fills in the repository's template. Say what you ran and what you did not.
 - **Never release, publish or tag.** A maintainer starts a release by hand.
-- A vulnerability is reported privately, never in an issue or a pull request:
-  [SECURITY.md](https://github.com/empty-tortilla/empty-tortilla/blob/HEAD/SECURITY.md).
+- A vulnerability is reported privately, never in an issue or a pull request: the
+  repository's `SECURITY.md` says how.
 
 ## The themes
 
-Read [AUTHORING.md](https://github.com/empty-tortilla/css-themes/blob/HEAD/AUTHORING.md) before
-adding a component stylesheet or a theme: the build, the audits and every theme count on it.
+Read the repository's `AUTHORING.md` before adding a component stylesheet or a theme: the build,
+the audits and every theme count on it.
 
 ```sh
 pnpm install

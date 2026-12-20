@@ -50,17 +50,18 @@ curl -fsSL https://raw.githubusercontent.com/empty-tortilla/llm-docs/HEAD/AGENTS
 **Skills.** For any agent that loads [Agent Skills](https://agentskills.io/):
 
 ```sh
-npx skills add empty-tortilla/llm-docs
+npx skills add empty-tortilla/llm-docs --list                       # what there is
+npx skills add empty-tortilla/llm-docs                              # it asks which, and for which agents
+npx skills add empty-tortilla/llm-docs --skill empty-tortilla-use   # one of them
 ```
 
-In Claude Code, as a plugin:
+Without it: a skill is a folder. Copy `plugins/empty-tortilla/skills/<name>/` whole, guide
+included, into the folder the agent reads skills from (`.claude/skills/` for Claude Code,
+`.agents/skills/` for most others).
 
-```
-/plugin install empty-tortilla --marketplace empty-tortilla/llm-docs
-```
-
-[integrate.md](./integrate.md#5-tell-the-projects-agents) has the rest: one skill alone, which
-of them a project needs, and doing it by hand.
+[integrate.md](./integrate.md#the-projects-agents) says which skills a project needs.
+Guidelines and skills both steer every session after they are added, so an agent tells the
+person about them and leaves adding them to the person.
 
 ## Keeping these true
 
@@ -81,17 +82,41 @@ Three things are said more than once on purpose, and change together:
 
 ## The plugin
 
-The skills are a Claude Code plugin, [plugins/empty-tortilla/](./plugins/empty-tortilla/), and
-the marketplace file at the root lists it. It is a folder of its own because Anthropic's plugin
-directory is given that folder alone. From an organisation it has not verified, the directory
-refuses a plugin that holds an `AGENTS.md` or a `CLAUDE.md`, and warns about a line that
-downloads or installs code: keep both out of the folder. It has its own README and a copy of
-the licence, since an install brings that folder and nothing else.
+The skills are a Claude Code plugin, [plugins/empty-tortilla/](./plugins/empty-tortilla/). It
+is a folder of its own because Anthropic's plugin directory is given that folder alone. From an
+organisation it has not verified, the directory refuses a plugin that holds an `AGENTS.md` or a
+`CLAUDE.md`: keep both out of the folder. It has its own README and a copy of the licence,
+since an install brings that folder and nothing else.
 
-A skill's `name` is the name of its folder. After a change to a skill or to a `.claude-plugin/`:
+A plugin's instructions are the ones that were reviewed and installed, never a file fetched
+later. So each skill's folder holds a copy of its guide, and the skill reads that copy.
+[scripts/bundle-guides.sh](./scripts/bundle-guides.sh) writes the copies from the five guides
+above, with their links to each other pointed at the other skills' copies. What a guide holds
+between `<!-- plugin:skip -->` and `<!-- /plugin:skip -->`, each on a line of its own, is for
+readers outside the plugin and stays out of the copy: telling the person about `AGENTS.md` and
+the skills, posting a request. Edit the guide, never the copy, and run the script after; with
+`--check` it writes nothing and fails when a copy is out of date or links out of the plugin.
 
+The directory's automatic review refuses a plugin that "needs a person's approval": one that
+fetches its instructions from a server, runs a little-known package, has the person install
+another plugin, sends data elsewhere or makes a lasting change to the machine. So in the plugin
+a skill reads the installed packages' files and never fetches or runs them, hands a request
+over for the person to post, and asks before every install, download and outside call the
+guides name: the library's packages in a project, a theme from jsDelivr or a font from Google
+Fonts, what contributing downloads, a search with `gh`. Each skill opens with an "Ask first"
+section that names them, and the plugin's README lists them all, as the directory asks a README
+to list everything a plugin runs, sends or fetches. The script fails, in the copies, the skills
+and the plugin's README, on `npx`, on a `.json` from jsDelivr, on `raw.githubusercontent.com`
+and on `gh issue create` or `gh pr create`, and fails a skill without its "Ask first" section.
+
+This repository holds no marketplace file: the plugin is meant to be installed from the
+directory.
+
+A skill's `name` is the name of its folder. After a change to a guide, a skill or the plugin's
+`.claude-plugin/`:
+
+- Run `scripts/bundle-guides.sh`.
 - Raise `version` in the plugin's `plugin.json`. An installed plugin is updated only when it
   changes.
-- Run `claude plugin validate .` for the marketplace file, and
-  `claude plugin validate plugins/empty-tortilla --profile directory` for the plugin as the
+- Run `claude plugin validate plugins/empty-tortilla --profile directory` for the plugin as the
   directory sees it. The directory runs more checks than the command does.

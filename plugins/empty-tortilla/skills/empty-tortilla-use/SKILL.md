@@ -5,14 +5,18 @@ description: Write or change code that uses empty-tortilla's headless web compon
 
 # Using empty-tortilla's components
 
-**Read the guide first, whole:**
-<https://raw.githubusercontent.com/empty-tortilla/llm-docs/HEAD/use.md>
-
-In a clone of the `llm-docs` repository the same file is `../../../../use.md` from this one
-and needs no network.
+**Read the guide first, whole:** [use.md](use.md), beside this file. It is the
+copy installed with this skill: read it, not one from the web.
 
 It has the command that prints one component's API, and then registration per framework,
 events, forms, styling, translation, server rendering and icons.
+
+## Ask first
+
+This skill writes code and reads the project's files. Its lookup reads `docs.json` in the
+project's install with Node and reaches nothing else. Installing a package, such as an icon
+set, is the person's call: do it when they ask, or name it and wait for their yes. The links in
+the guide are for the person to open: fetch one only when they ask.
 
 ## Each time
 

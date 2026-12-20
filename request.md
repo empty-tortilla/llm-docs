@@ -16,16 +16,23 @@ an agent wrote. So, as an agent:
   helpful, not in a loop. Tell the person you work for what is missing and give them the link.
 - **Offer a draft, not a submission.** Fill in the template below and hand it over. It is
   theirs to rewrite and to post.
+
+<!-- plugin:skip -->
+
 - **Post it yourself only when they ask you to**, and only the text they have read. Say so on
   its last line.
+
+<!-- /plugin:skip -->
 
 ## Before
 
 1. Check that it is missing. Look the component up ([use.md](./use.md#look-the-component-up-first))
    or the theme's properties ([themes.md](./themes.md#look-it-up-first)): much of what gets
    asked for is already a prop.
-2. Search the requests, open and closed
-   (`gh issue list --repo empty-tortilla/requests --state all --search "<words>"`). If it is
+2. Search the requests, open and closed. Give the person the link,
+   `https://github.com/empty-tortilla/requests/issues?q=<words>`, or, with their yes, since it
+   runs under their GitHub account,
+   `gh issue list --repo empty-tortilla/requests --state all --search "<words>"`. If it is
    there, do not open another: a 👍 from the person is worth more than a duplicate.
 3. Check that it fits. The library ships behaviour and never a look, so a default style is not
    a request for a component. A look is a request for the themes.
@@ -93,11 +100,15 @@ A wrapper of my own around button and spinner.
 Drafted by an agent (Claude Code); I read it and it says what I mean
 ```
 
+<!-- plugin:skip -->
+
 To post it once the person has asked:
 
 ```sh
 gh issue create --repo empty-tortilla/requests --title "button: a loading state" --body-file request-draft.md
 ```
+
+<!-- /plugin:skip -->
 
 ## What is not a request
 

@@ -14,15 +14,17 @@ Read [use.md](./use.md) first for the components themselves.
 | `components.json`   | Every component the themes style, and the components each is built from      |
 | `base/_tokens.css`  | Every `--et-*` custom property, each with a comment and its default          |
 
-```sh
-npx @empty-tortilla/css-themes --list             # the themes
-npx @empty-tortilla/css-themes --list tortilla    # the components
-```
+Read them in the project's install, `node_modules/@empty-tortilla/css-themes/`, never from the
+web: they are the version the project runs. Not installed yet: [Load a theme](#load-a-theme)
+first. For a person, `https://css-themes.empty-tortilla.com/` shows every theme.
 
 Do not invent a theme id or a property name: both lists are short enough to read. `tortilla` is
 the house theme and the default to reach for.
 
 ## Load a theme
+
+Once the person wants a theme and agrees to the install, with the project's own package
+manager:
 
 ```sh
 npm install @empty-tortilla/core @empty-tortilla/css-themes
@@ -39,22 +41,36 @@ npm install @empty-tortilla/core @empty-tortilla/css-themes
 | Some components, in Sass         | `@use '@empty-tortilla/css-themes/<theme>/<component>';`                                                           |
 | Only the custom properties       | `@import '@empty-tortilla/css-themes/<theme>/tokens.css';`                                                         |
 
+The first row has every visitor's browser load the theme from jsDelivr, a public CDN: write it
+only when the person asks for a page with no build.
+
 A component's entry brings everything the component is built from. A file two entries share is
 loaded once, with two exceptions that write it out at every import:
 
 - **webpack, for `@import` in a stylesheet** (its `.js` entries in a script are fine);
 - **Tailwind CSS v4.**
 
-For those two, ask the package for the flat list and paste it, each file named once:
+For those two, write the flat list instead, each file named once. A component's entry,
+`<theme>/<component>.css` in the package, imports what the component needs, in order:
 
-```sh
-npx @empty-tortilla/css-themes tortilla button select dialog                      # CSS @imports
-npx @empty-tortilla/css-themes tortilla button select dialog --layer components   # for Tailwind
-npx @empty-tortilla/css-themes tortilla button select dialog --as js              # or --as scss
+1. Read the entry of each component the app uses.
+2. Take their `@import`s in that order, and keep each file at its first place only.
+3. Name each from the package: `'../base/select.css'` is
+   `'@empty-tortilla/css-themes/base/select.css'`, and a `./` file such as `'./_theme.css'` is
+   in the theme's folder, `'@empty-tortilla/css-themes/<theme>/_theme.css'`.
+4. For Tailwind, add `layer(components)` after each.
+
+```css
+@import '@empty-tortilla/css-themes/base/_tokens.css' layer(components);
+@import '@empty-tortilla/css-themes/tortilla/_theme.css' layer(components);
+@import '@empty-tortilla/css-themes/base/button.css' layer(components);
+@import '@empty-tortilla/css-themes/base/label.css' layer(components);
+/* … */
+@import '@empty-tortilla/css-themes/base/select.css' layer(components);
 ```
 
-Run it again when the app starts using another component. Outside that printed list, never
-import a `base/…` or `<theme>/_…` file yourself.
+Write it again when the app starts using another component. Outside that list, never import a
+`base/…` or `<theme>/_…` file yourself.
 
 ## What you write on a component
 
@@ -161,7 +177,8 @@ is what makes them follow a scope and the colour scheme.
   off every control. Put the reset in a layer named before the theme's:
   `@layer reset, empty-tortilla;` then `@import './reset.css' layer(reset);`.
 - **A theme never loads a font.** It names families and falls back to system fonts. The
-  stylesheets that load them are in `themes.json` (`fonts`): add them as a `<link>`.
+  stylesheets that load them are in `themes.json` (`fonts`). They are on Google Fonts, which
+  every visitor's browser then reaches: add them as a `<link>` when the person wants them.
 - **A static or server-rendered page** also links the library's `prehydrate.css`, before the
   theme ([use.md](./use.md#styling)).
 - **From a CDN, pin the version.**

@@ -5,13 +5,16 @@ description: Ask for something empty-tortilla or its CSS themes lack - a new com
 
 # Proposing a change to empty-tortilla
 
-**Read the guide first, whole:**
-<https://raw.githubusercontent.com/empty-tortilla/llm-docs/HEAD/request.md>
-
-In a clone of the `llm-docs` repository the same file is `../../../../request.md` from this one
-and needs no network.
+**Read the guide first, whole:** [request.md](request.md), beside this file. It is the
+copy installed with this skill: read it, not one from the web.
 
 It has the template, an example filled in, and where a bug or a vulnerability goes instead.
+
+## Ask first
+
+This skill drafts; the person posts. Searching the requests with `gh` runs under the person's
+GitHub account: do it with their yes, or give them the link to search themselves. Never post,
+comment or react for them.
 
 ## The order
 
@@ -32,7 +35,6 @@ It has the template, an example filled in, and where a bug or a vulnerability go
   repository, not an unannounced pull request.
 - **Never open a request on your own**: not because a task ran into a limit, not to be
   helpful, not in a loop.
-- **Post it yourself only when the person asks**, and only the text they have read. Its last
-  line says an agent drafted it.
+- **The person posts it**, not you. Its last line says an agent drafted it.
 - A bug goes to the issues of the repository it is in. A vulnerability is reported privately,
   never in public.

@@ -1,6 +1,6 @@
 {
   "name": "empty-tortilla",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "description": "Skills for working with empty-tortilla, the headless web components, and its CSS themes: adding it to a project, writing components, theming them, contributing and proposing a change.",
   "author": {
     "name": "empty-tortilla",
