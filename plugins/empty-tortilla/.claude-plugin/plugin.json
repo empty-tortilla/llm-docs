@@ -1,0 +1,13 @@
+{
+  "name": "empty-tortilla",
+  "version": "0.1.0",
+  "description": "Skills for working with empty-tortilla, the headless web components, and its CSS themes: adding it to a project, writing components, theming them, contributing and proposing a change.",
+  "author": {
+    "name": "empty-tortilla",
+    "url": "https://empty-tortilla.com/"
+  },
+  "homepage": "https://github.com/empty-tortilla/llm-docs",
+  "repository": "https://github.com/empty-tortilla/llm-docs",
+  "license": "MIT",
+  "keywords": ["empty-tortilla", "web-components", "headless", "css-themes"]
+}

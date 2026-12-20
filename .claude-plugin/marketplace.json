@@ -1,0 +1,15 @@
+{
+  "name": "empty-tortilla",
+  "description": "Skills for coding agents that work with empty-tortilla, the headless web components, and its CSS themes.",
+  "owner": {
+    "name": "empty-tortilla",
+    "url": "https://empty-tortilla.com/"
+  },
+  "plugins": [
+    {
+      "name": "empty-tortilla",
+      "source": "./plugins/empty-tortilla",
+      "description": "Skills for working with empty-tortilla, the headless web components, and its CSS themes: adding it to a project, writing components, theming them, contributing and proposing a change."
+    }
+  ]
+}

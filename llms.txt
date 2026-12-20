@@ -1,0 +1,35 @@
+# empty-tortilla
+
+> Headless web components: behaviour, keyboard handling, ARIA and form participation, with no styles of their own. Built with Stencil, rendered in the light DOM, with packages for React, Vue, Angular and Svelte, and a separate package of CSS themes. These files tell an LLM or an agent how to add them to a project, how to use them, how to change them, and how to ask for a change.
+
+Before writing any markup, know that: there is no Shadow DOM and `::part()` does nothing; nothing is styled by default; every event is named `emptyTortilla<Component><Action>`; and a component's props, events and parts are looked up in `docs.json`, never guessed.
+
+## Docs
+
+- [Adding it to a project](integrate.md): which package for which stack, registering one way, the first paint on a server-rendered page, a look, what to tell the project's agents, how to check it.
+- [Using the components](use.md): looking a component up, registering, attributes and events per framework, forms, styling, translation, server rendering, icons.
+- [Using the themes](themes.md): loading a theme whole or by component, the `data-variant` / `data-tone` / `data-size` vocabulary, the `--et-*` custom properties, light and dark, Tailwind CSS.
+- [Contributing and testing](contribute.md): setting up either repository, the rules a component and a stylesheet keep to, which test goes where, every check to run before handing over.
+- [Proposing a change](request.md): requests go to https://github.com/empty-tortilla/requests only, are short, follow one template, and are preferably written by a person.
+
+## Agents
+
+- [Guidelines](AGENTS.md): the rules that hold in every task, and the guide to read first for integrating, contributing and requesting. Made to be copied into a project's `AGENTS.md`; `CLAUDE.md` imports it.
+- [Skills](README.md#in-a-project-that-uses-empty-tortilla): one skill for each of the docs above, in `plugins/empty-tortilla/skills/<name>/SKILL.md`, and how to install them.
+
+## Data
+
+- [docs.json](https://cdn.jsdelivr.net/npm/@empty-tortilla/core/dist/docs.json): every tag with its description, props, events, methods and parts. 3 MB: filter it, do not read it. In an install: `@empty-tortilla/core/docs.json`.
+- [themes.json](https://cdn.jsdelivr.net/npm/@empty-tortilla/css-themes/themes.json): every theme with its id, summary, fonts and colours.
+- [components.json](https://cdn.jsdelivr.net/npm/@empty-tortilla/css-themes/components.json): every component the themes style, and the components each is built from.
+
+## Optional
+
+- [Library README](https://github.com/empty-tortilla/empty-tortilla/blob/HEAD/README.md): install per framework, the components by category.
+- [Architecture](https://github.com/empty-tortilla/empty-tortilla/blob/HEAD/docs/architecture.md): every convention of the library, in full. Long.
+- [Form controls](https://github.com/empty-tortilla/empty-tortilla/blob/HEAD/docs/form-controls.md): the value, event and validity model of every control that holds a value.
+- [Keyboard](https://github.com/empty-tortilla/empty-tortilla/blob/HEAD/docs/keyboard-navigation.md): which keys each component answers.
+- [Icons](https://github.com/empty-tortilla/empty-tortilla/blob/HEAD/docs/icons.md): registering icon sets, remote mode, licences.
+- [Themes README](https://github.com/empty-tortilla/css-themes/blob/HEAD/README.md): what is in the themes package.
+- [Themes authoring rules](https://github.com/empty-tortilla/css-themes/blob/HEAD/AUTHORING.md): how a component stylesheet and a theme are written.
+- [Requests](https://github.com/empty-tortilla/requests): the one repository where a component, a feature or a theme is asked for.
